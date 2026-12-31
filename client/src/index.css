@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --site-bg: #ffffff;
+  --accent-lime: #c8f558;
+  --accent-emerald: #53c66e;
+  --accent-peach: #dc8b52;
+  --ink: #0e0e0e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0e0e0e;
+  }
+
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #0e0e0e;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    color: #0e0e0e;
+  }
+}
+
+@layer components {
+  .font-serif-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+  }
+
+  .neo-card {
+    border: 1.5px solid #0e0e0e;
+    border-radius: 1.25rem;
+    background-color: #ffffff;
+    box-shadow: 0 4px 0 #0e0e0e;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .neo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #0e0e0e;
+  }
+
+  .neo-nav {
+    border: 1.5px solid #0e0e0e;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 6px 24px -10px rgba(14, 14, 14, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1.5px solid #0e0e0e;
+    border-radius: 0.65rem;
+    background-color: #c8f558;
+    padding: 0.72rem 1.5rem;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0e0e0e;
+    box-shadow: 0 3px 0 #0e0e0e;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #d7ff6f;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #0e0e0e;
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #0e0e0e;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1.5px solid #0e0e0e;
+    border-radius: 0.65rem;
+    background-color: #ffffff;
+    padding: 0.72rem 1.5rem;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0e0e0e;
+    box-shadow: 0 3px 0 #0e0e0e;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #0e0e0e;
+  }
+
+  .btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 1.5px solid #0e0e0e;
+    border-radius: 9999px;
+    background-color: #0e0e0e;
+    padding: 0.6rem 1.25rem;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 180ms ease;
+  }
+
+  .btn-dark:hover {
+    background-color: #c8f558;
+    color: #0e0e0e;
+  }
+
+  .input-field {
+    width: 100%;
+    border-radius: 0.7rem;
+    border: 1.5px solid #0e0e0e;
+    background-color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: #0e0e0e;
+    transition: box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .input-field:focus {
+    outline: none;
+    background-color: #fcfff0;
+    box-shadow: 0 3px 0 #c8f558;
+  }
+}
+
+.lime-aura-hero {
+  background:
+    radial-gradient(circle at 68% 22%, rgba(200, 245, 88, 0.58) 0%, rgba(200, 245, 88, 0.16) 34%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(circle at 22% 55%, rgba(200, 245, 88, 0.22) 0%, rgba(255, 255, 255, 0) 52%),
+    #ffffff;
+}
+
+.lime-aura-bottom {
+  background:
+    radial-gradient(circle at 18% 72%, rgba(200, 245, 88, 0.55) 0%, rgba(200, 245, 88, 0.14) 36%, rgba(255, 255, 255, 0) 66%),
+    #ffffff;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-hero-pop,
+  .animate-hero-slam,
+  .animate-orbit-a,
+  .animate-orbit-b,
+  .animate-speed-line,
+  .animate-niche-progress {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@keyframes heroSlamUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroCardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes orbitFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes orbitFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(1deg);
+  }
+}
+
+@keyframes speedLine {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes nicheProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-slam {
+  animation: heroSlamUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-pop {
+  animation: heroCardPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-orbit-a {
+  animation: orbitFloatA 4.6s ease-in-out infinite;
+}
+
+.animate-orbit-b {
+  animation: orbitFloatB 5.2s ease-in-out infinite;
+}
+
+.animate-speed-line {
+  animation: speedLine 3.8s ease-in-out infinite;
+}
+
+.animate-niche-progress {
+  transform-origin: left center;
+  animation: nicheProgress 5.5s linear forwards;
+}
