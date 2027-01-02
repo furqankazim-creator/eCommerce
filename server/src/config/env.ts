@@ -18,7 +18,7 @@ export const env = {
     apiSecret: process.env.CLOUDINARY_API_SECRET || '',
   },
   store: {
-    brandName: process.env.BRAND_NAME || '[BRAND NAME]',
+    brandName: process.env.BRAND_NAME || 'Ehsaan Commerce',
     whatsappNumber: process.env.WHATSAPP_NUMBER || '923001234567',
     defaultDeliveryFee: Number(process.env.DEFAULT_DELIVERY_FEE) || 250,
     freeDeliveryThreshold: Number(process.env.FREE_DELIVERY_THRESHOLD) || 10000,

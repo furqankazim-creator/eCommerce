@@ -1,9 +1,9 @@
 export const BRAND = {
-  name: '[BRAND NAME]',
+  name: 'Ehsaan Commerce',
   tagline: 'Reliable electric home & kitchen appliances delivered across Karachi.',
   whatsappNumber: '923001234567',
   supportPhone: '+92 300 1234567',
-  supportEmail: 'support@yourbrand.pk',
+  supportEmail: 'support@ehsaancommerce.pk',
   city: 'Karachi, Pakistan',
   defaultDeliveryFee: 250,
   freeDeliveryThreshold: 10000,

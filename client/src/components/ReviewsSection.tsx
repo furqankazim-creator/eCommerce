@@ -143,7 +143,7 @@ export function ReviewsSection() {
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="City (e.g. Lahore)"
+                placeholder="Karachi area (e.g. Gulshan-e-Iqbal)"
                 className="input-field py-2.5 text-xs"
               />
             </div>

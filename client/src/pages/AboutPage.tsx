@@ -57,13 +57,13 @@ const STANDARDS = [
   {
     code: 'STD 03',
     title: 'Protective Packaging',
-    detail: 'Cushioned wrapping to protect glass kettles, blades, and soleplates during nationwide transit.',
+    detail: 'Cushioned wrapping to protect glass, blades, and electrical items during Karachi delivery.',
     tag: 'Safe Dispatch',
     icon: ShieldCheck,
   },
   {
     code: 'STD 04',
-    title: 'Cash on Delivery Nationwide',
+    title: 'Cash on Delivery (Karachi)',
     detail: 'No advance payment or account required. Confirm quickly and pay when the parcel arrives.',
     tag: 'COD Pakistan',
     icon: Truck,
@@ -97,7 +97,7 @@ const PROCESS = [
   },
   {
     step: '03',
-    label: 'Fast Nationwide COD',
+    label: 'Fast Karachi COD',
     desc: 'Dispatching through trusted Pakistani couriers with live online order tracking.',
   },
   {
@@ -124,7 +124,7 @@ export function AboutPage() {
             </div>
             <div className="lg:col-span-4 lg:pb-2">
               <p className="font-serif-editorial text-lg leading-relaxed text-[#222222] sm:text-xl">
-                Honest specifications, pre-dispatch testing, and Cash on Delivery across Pakistan — zero fake reviews or inflated discounts.
+                Honest specifications, pre-dispatch testing, and Cash on Delivery across Karachi — zero fake reviews or inflated discounts.
               </p>
             </div>
           </div>

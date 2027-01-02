@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, MessageCircle, ShoppingBag, X, Zap } from 'lucide-react';
+import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { BRAND, buildWhatsAppLink } from '../config/brand';
 import { useCart } from '../context/CartContext';
 import { StoreChatbot } from './StoreChatbot';
+import { Footer } from './Footer';
+import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -23,10 +25,8 @@ export function Layout() {
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
         <div className="neo-nav mx-auto flex h-[58px] max-w-[920px] items-center justify-between gap-3 px-3 sm:px-5">
           {/* Left: Brand */}
-          <Link to="/" className="flex items-center gap-2 pl-1">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0E0E0E] text-[#C8F558]">
-              <Zap className="h-3.5 w-3.5 stroke-[2.5]" />
-            </span>
+          <Link to="/" className="flex items-center gap-2.5 pl-1">
+            <BrandLogo variant="dark" size={32} />
             <span className="font-heading text-sm font-extrabold tracking-tight text-[#0E0E0E] whitespace-nowrap">
               {BRAND.name}
             </span>
@@ -121,22 +121,8 @@ export function Layout() {
         <Outlet />
       </main>
 
-      {/* Clean Minimal Footer */}
-      <footer className="mt-12 border-t border-[#0E0E0E]/15 bg-white">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[#555555] sm:flex-row sm:items-center sm:px-8 lg:px-12">
-          <p className="font-semibold text-[#0E0E0E]">
-            © {new Date().getFullYear()} {BRAND.name} · {BRAND.city}
-          </p>
-          <div className="flex flex-wrap items-center gap-5 font-medium">
-            <Link to="/delivery" className="hover:text-[#0E0E0E]">Delivery</Link>
-            <Link to="/returns" className="hover:text-[#0E0E0E]">Returns & Warranty</Link>
-            <Link to="/privacy" className="hover:text-[#0E0E0E]">Privacy</Link>
-            <Link to="/terms" className="hover:text-[#0E0E0E]">Terms</Link>
-            <Link to="/contact" className="hover:text-[#0E0E0E]">Contact</Link>
-            <Link to="/admin" className="hover:text-[#0E0E0E]">Admin</Link>
-          </div>
-        </div>
-      </footer>
+      {/* Architectural Notched Footer */}
+      <Footer />
 
       {/* Floating AI Store Assistant */}
       <StoreChatbot />

@@ -15,14 +15,18 @@ interface DemoReel {
   accent: string;
 }
 
+function findBySlug(slug: string) {
+  return PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
+}
+
 const DEMO_REELS: DemoReel[] = [
   {
     id: 'reel-1',
     title: '1.8L Kettle Boil Test',
     duration: '0:32',
-    productSlug: PRODUCTS[0].slug,
-    price: PRODUCTS[0].sellingPrice,
-    thumbnail: PRODUCTS[0].images[0],
+    productSlug: findBySlug('stainless-steel-electric-kettle-18l').slug,
+    price: findBySlug('stainless-steel-electric-kettle-18l').sellingPrice,
+    thumbnail: findBySlug('stainless-steel-electric-kettle-18l').images[0],
     caption: 'Real boiling demo, auto shut-off check, and cord base overview.',
     accent: '#C8F558',
   },
@@ -30,30 +34,30 @@ const DEMO_REELS: DemoReel[] = [
     id: 'reel-2',
     title: '2L Chopper Prep Clip',
     duration: '0:45',
-    productSlug: PRODUCTS[2].slug,
-    price: PRODUCTS[2].sellingPrice,
-    thumbnail: PRODUCTS[2].images[0],
+    productSlug: findBySlug('electric-meat-vegetable-chopper-2l').slug,
+    price: findBySlug('electric-meat-vegetable-chopper-2l').sellingPrice,
+    thumbnail: findBySlug('electric-meat-vegetable-chopper-2l').images[0],
     caption: '4 stainless S-blades chopping onions and herbs in seconds.',
     accent: '#53C66E',
   },
   {
     id: 'reel-3',
-    title: 'Sandwich Maker Heat Test',
+    title: '2000W Room Heater Test',
     duration: '0:28',
-    productSlug: PRODUCTS[4].slug,
-    price: PRODUCTS[4].sellingPrice,
-    thumbnail: PRODUCTS[4].images[0],
-    caption: 'Non-stick plate finish, latch lock, and even browning preview.',
+    productSlug: findBySlug('compact-electric-room-heater-2000w').slug,
+    price: findBySlug('compact-electric-room-heater-2000w').sellingPrice,
+    thumbnail: findBySlug('compact-electric-room-heater-2000w').images[0],
+    caption: 'Two heat modes, safety cut-off, and warm airflow preview.',
     accent: '#DC8B52',
   },
   {
     id: 'reel-4',
-    title: 'Packing & Dispatch Check',
+    title: 'T9 Trimmer Blade Check',
     duration: '0:35',
-    productSlug: PRODUCTS[5].slug,
-    price: PRODUCTS[5].sellingPrice,
-    thumbnail: PRODUCTS[5].images[0],
-    caption: 'How we test power and bubble-wrap every parcel before shipping.',
+    productSlug: findBySlug('mens-t9-beard-trimmer').slug,
+    price: findBySlug('mens-t9-beard-trimmer').sellingPrice,
+    thumbnail: findBySlug('mens-t9-beard-trimmer').images[0],
+    caption: 'Metal body finish, zero-gap T-blade, and 4 guide combs included.',
     accent: '#C8F558',
   },
 ];

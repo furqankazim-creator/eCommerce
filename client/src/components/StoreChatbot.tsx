@@ -31,18 +31,36 @@ function getBotReply(input: string): string {
     return 'You can track your order anytime on the Track Order page using your order number + mobile number.';
   }
   if (q.includes('kettle')) {
-    const k = PRODUCTS[0];
-    return `Our popular kettle is the ${k.title} (${formatPrice(k.sellingPrice)}, ${k.specs.wattage}, ${k.specs.capacity}). Want a live video? Tap WhatsApp below!`;
+    const k = PRODUCTS.find((p) => p.slug === 'stainless-steel-electric-kettle-18l');
+    if (k) {
+      return `Our popular kettle is the ${k.title} (${formatPrice(k.sellingPrice)}, ${k.specs.wattage}, ${k.specs.capacity}). Want a live video? Tap WhatsApp below!`;
+    }
   }
   if (q.includes('chopper') || q.includes('blender')) {
-    const c = PRODUCTS[2];
-    return `Check out our ${c.title} (${formatPrice(c.sellingPrice)}, ${c.specs.wattage}, 4 stainless S-blades). Great for keema, onions, and chutney.`;
+    const c = PRODUCTS.find((p) => p.slug === 'electric-meat-vegetable-chopper-2l');
+    if (c) {
+      return `Check out our ${c.title} (${formatPrice(c.sellingPrice)}, ${c.specs.wattage}, ${c.specs.capacity}). We also have a manual drum chopper for Rs. 1,299!`;
+    }
   }
-  if (q.includes('iron') || q.includes('steam')) {
-    const ir = PRODUCTS[5];
-    return `We have the ${ir.title} (${formatPrice(ir.sellingPrice)}, ${ir.specs.wattage}) with ceramic soleplate and 6-month motor/heating warranty.`;
+  if (q.includes('trimmer') || q.includes('beard') || q.includes('t9')) {
+    const t = PRODUCTS.find((p) => p.slug === 'mens-t9-beard-trimmer');
+    if (t) {
+      return `Our ${t.title} is ${formatPrice(t.sellingPrice)} (${t.specs.capacity}, metal body, USB rechargeable).`;
+    }
   }
-  return `Thanks for asking! I can help with COD, delivery times, warranty, kettles, choppers, irons, or tracking. For a quick photo or live video, tap "WhatsApp Team" below.`;
+  if (q.includes('heater') || q.includes('winter')) {
+    const h = PRODUCTS.find((p) => p.slug === 'compact-electric-room-heater-2000w');
+    if (h) {
+      return `For winter, check out our ${h.title} (${formatPrice(h.sellingPrice)}) and Rechargeable Hot Water Bag (Rs. 899)!`;
+    }
+  }
+  if (q.includes('attar') || q.includes('perfume')) {
+    const a = PRODUCTS.find((p) => p.slug === 'pure-attar-6ml');
+    if (a) {
+      return `We carry ${a.title} (${formatPrice(a.sellingPrice)}) and Fresh Woody Impression Perfume (Rs. 587) — both ready for Karachi COD.`;
+    }
+  }
+  return `Thanks for asking! I can help with Karachi COD, delivery times, warranty, kettles, choppers, heaters, T9 trimmers, attar, or tracking. Tap "Talk to a human on WhatsApp" below for photos or videos.`;
 }
 
 export function StoreChatbot() {
@@ -73,14 +91,16 @@ export function StoreChatbot() {
 
   return (
     <>
-      {/* Floating AI Assistant Toggle Button (bottom-left) */}
+      {/* Floating AI Assistant Toggle Button (high contrast on both light & dark backgrounds) */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Open store assistant"
-        className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#0E0E0E] bg-[#0E0E0E] px-4 py-3 text-sm font-bold text-[#C8F558] shadow-[0_4px_0_#C8F558] transition hover:-translate-y-0.5"
+        className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border-2 border-[#0E0E0E] bg-white px-4 py-2.5 text-sm font-extrabold text-[#0E0E0E] shadow-[0_4px_0_#0E0E0E,0_0_0_2px_rgba(200,245,88,0.85)] transition hover:-translate-y-0.5 hover:bg-[#C8F558]"
       >
-        {open ? <X className="h-5 w-5" /> : <Bot className="h-5 w-5" />}
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0E0E0E] text-[#C8F558]">
+          {open ? <X className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
+        </span>
         <span className="hidden sm:inline">{open ? 'Close' : 'AI Help'}</span>
       </button>
 

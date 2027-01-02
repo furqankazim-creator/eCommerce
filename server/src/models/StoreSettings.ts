@@ -32,7 +32,7 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
       type: String,
       required: true,
       trim: true,
-      default: '[BRAND NAME]',
+      default: 'Ehsaan Commerce',
     },
     tagline: {
       type: String,

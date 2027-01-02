@@ -17,27 +17,41 @@
     color: #0e0e0e;
   }
 
-  body {
+  body,
+  p,
+  nav,
+  button,
+  a,
+  input,
+  select,
+  textarea {
     font-family: 'Poppins', system-ui, sans-serif;
+  }
+
+  body {
     background-color: #ffffff;
     color: #0e0e0e;
-    line-height: 1.55;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: 'Poppins', system-ui, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.028em;
     color: #0e0e0e;
   }
 }
 
 @layer components {
+  /* Replaced artistic italic serif with clean, sharp market-level sans */
   .font-serif-editorial {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   .neo-card {

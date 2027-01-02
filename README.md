@@ -1,4 +1,4 @@
-# eCommerce
+# Ehsaan Commerce
 
 Mobile-first eCommerce storefront and admin control panel for Karachi Cash on Delivery (React + TypeScript + Tailwind CSS, Express + TypeScript, MongoDB + Mongoose, Cloudinary).
 
